@@ -779,6 +779,8 @@ class VoiceConnectionState:
             return True
         finally:
             await previous_ws.close()
+            if self.ws is not previous_ws:
+                await self.ws.close()
 
     async def _move_to(self, channel: abc.Snowflake) -> None:
         await self.voice_client.channel.guild.change_voice_state(channel=channel)
