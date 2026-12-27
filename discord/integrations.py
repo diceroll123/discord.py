@@ -96,7 +96,7 @@ class Integration:
         Whether the integration is currently enabled.
     account: :class:`IntegrationAccount`
         The account linked to this integration.
-    user: :class:`User`
+    user: Optional[:class:`User`]
         The user that added this integration.
     scopes: List[:class:`str`]
         The OAuth2 scopes the application has been authorized for.

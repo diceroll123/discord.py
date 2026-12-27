@@ -666,8 +666,8 @@ class Role(Hashable):
 
         Returns
         --------
-        List[:class:`Role`]
-            A list of all the roles in the guild.
+        None
+            This coroutine returns None.
         """
         if sum(bool(a) for a in (beginning, end, above, below)) > 1:
             raise TypeError('Only one of [beginning, end, above, below] can be used.')
