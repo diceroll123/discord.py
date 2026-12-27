@@ -30,7 +30,7 @@ from .user import User
 from .snowflake import Snowflake
 
 
-StatusType = Literal['idle', 'dnd', 'online', 'offline']
+StatusType = Literal['idle', 'dnd', 'online', 'offline', 'invisible']
 StatusDisplayType = Literal[0, 1, 2]
 
 
@@ -79,7 +79,7 @@ class ActivityEmoji(TypedDict):
     animated: NotRequired[bool]
 
 
-ActivityType = Literal[0, 1, 2, 4, 5]
+ActivityType = Literal[0, 1, 2, 3, 4, 5]
 
 
 class SendableActivity(TypedDict):

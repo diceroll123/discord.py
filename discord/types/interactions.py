@@ -56,7 +56,7 @@ InteractionResponseType = Literal[
     7,
     8,
     9,
-    10,
+    12,
 ]
 InteractionContextType = Literal[0, 1, 2]
 InteractionInstallationType = Literal[0, 1]

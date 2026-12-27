@@ -34,7 +34,7 @@ from .channel import PartialChannel
 from .user import PartialUser
 from .appinfo import PartialAppInfo
 
-InviteTargetType = Literal[1, 2]
+InviteTargetType = Literal[0, 1, 2]
 InviteType = Literal[0, 1, 2]
 
 
