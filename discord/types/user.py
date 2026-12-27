@@ -28,7 +28,7 @@ from typing_extensions import NotRequired
 
 
 PremiumType = Literal[0, 1, 2, 3]
-NameplatePallete = Literal['crimson', 'berry', 'sky', 'teal', 'forest', 'bubble_gum', 'violet', 'cobalt', 'clover']
+NameplatePalette = Literal['crimson', 'berry', 'sky', 'teal', 'forest', 'bubble_gum', 'violet', 'cobalt', 'clover', 'lemon', 'white']
 
 
 class _UserSKU(TypedDict):
