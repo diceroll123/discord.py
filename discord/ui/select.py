@@ -271,6 +271,22 @@ class BaseSelect(Item[V]):
 
     def copy(self) -> Self:
         new = copy.copy(self)
+        custom_id = self.custom_id
+        if not self._provided_custom_id:
+            custom_id = os.urandom(16).hex()
+        new._underlying = SelectMenu._raw_construct(
+            type=self._underlying.type,
+            custom_id=custom_id,
+            placeholder=self._underlying.placeholder,
+            min_values=self._underlying.min_values,
+            max_values=self._underlying.max_values,
+            disabled=self._underlying.disabled,
+            required=self._underlying.required,
+            channel_types=list(self._underlying.channel_types),
+            options=list(self._underlying.options),
+            default_values=list(self._underlying.default_values),
+            id=self._underlying.id,
+        )
         if isinstance(new.callback, _ItemCallback):
             new.callback.item = new
         new._parent = self._parent
