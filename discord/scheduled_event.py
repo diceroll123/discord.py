@@ -611,7 +611,7 @@ class ScheduledEvent(Hashable):
                 if limit is not None:
                     limit -= len(users)
 
-                before = Object(id=users[-1]['user']['id'])
+                before = Object(id=users[0]['user']['id'])
 
             return users, before, limit
 
@@ -625,7 +625,7 @@ class ScheduledEvent(Hashable):
                 if limit is not None:
                     limit -= len(users)
 
-                after = Object(id=users[0]['user']['id'])
+                after = Object(id=users[-1]['user']['id'])
 
             return users, after, limit
 
