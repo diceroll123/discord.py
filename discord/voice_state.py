@@ -492,6 +492,10 @@ class VoiceConnectionState:
                 else:
                     await self.disconnect()
                     raise
+        else:
+            # all 5 attempts failed
+            await self.disconnect()
+            raise RuntimeError('Failed to connect to voice after 5 attempts')
 
     async def _connect(self, reconnect: bool, timeout: float, self_deaf: bool, self_mute: bool, resume: bool) -> None:
         _log.info('Connecting to voice...')
