@@ -1927,10 +1927,11 @@ class Group:
         if not override and command.name in self._children:
             raise CommandAlreadyRegistered(command.name, guild_id=None)
 
+        if command.name not in self._children and len(self._children) >= 25:
+            raise ValueError('maximum number of child commands exceeded')
+
         self._children[command.name] = command
         command.parent = self
-        if len(self._children) > 25:
-            raise ValueError('maximum number of child commands exceeded')
 
     def remove_command(self, name: str, /) -> Optional[Union[Command[Any, ..., Any], Group]]:
         """Removes a command or group from the internal list of commands.
