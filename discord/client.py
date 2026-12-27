@@ -735,6 +735,8 @@ class Client:
                 ws_params.update(sequence=self.ws.sequence, resume=e.resume, session=self.ws.session_id)
                 if e.resume:
                     ws_params['gateway'] = self.ws.gateway
+                else:
+                    ws_params.pop('gateway', None)
                 continue
             except (
                 OSError,
