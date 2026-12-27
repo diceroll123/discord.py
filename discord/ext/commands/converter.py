@@ -949,9 +949,9 @@ class ScheduledEventConverter(IDConverter[discord.ScheduledEvent]):
                         break
         else:
             pattern = (
-                r'https?://(?:(ptb|canary|www)\.)?discord\.com/events/'
+                r'https?://(?:(ptb|canary|www)\.)?discord(?:app)?\.com/events/'
                 r'(?P<guild_id>[0-9]{15,20})/'
-                r'(?P<event_id>[0-9]{15,20})$'
+                r'(?P<event_id>[0-9]{15,20})/?$'
             )
             match = re.match(pattern, argument, flags=re.I)
             if match:
