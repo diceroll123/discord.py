@@ -100,8 +100,8 @@ class FileUpload(Item[V]):
         self._underlying: FileUploadComponent = FileUploadComponent._raw_construct(
             id=id,
             custom_id=custom_id,
-            max_values=max_values,
-            min_values=min_values,
+            max_values=1 if max_values is None else max_values,
+            min_values=0 if min_values is None else min_values,
             required=required,
         )
         self.id = id

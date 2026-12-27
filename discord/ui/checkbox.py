@@ -111,8 +111,8 @@ class CheckboxGroup(Item[V]):
             custom_id=custom_id,
             required=required,
             options=options or [],
-            min_values=min_values,
-            max_values=max_values,
+            min_values=0 if min_values is None else min_values,
+            max_values=1 if max_values is None else max_values,
         )
         self.id = id
         self._values: List[str] = []
