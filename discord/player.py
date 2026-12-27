@@ -282,19 +282,22 @@ class FFmpegAudio(AudioSource):
             )
 
     def _pipe_writer(self, source: io.BufferedIOBase) -> None:
-        while self._process:
+        while self._process is not MISSING:
             data = source.read(self.BLOCKSIZE)
             if not data:
-                if self._stdin is not None:
-                    self._stdin.close()
+                stdin = self._stdin
+                if stdin is not None and stdin is not MISSING:
+                    stdin.close()
                 return
             try:
-                if self._stdin is not None:
-                    self._stdin.write(data)
+                stdin = self._stdin
+                if stdin is not None and stdin is not MISSING:
+                    stdin.write(data)
             except Exception:
                 _log.debug('Write error for %s, this is probably not a problem', self, exc_info=True)
                 # at this point the source data is either exhausted or the process is fubar
-                self._process.terminate()
+                if self._process is not MISSING:
+                    self._process.terminate()
                 return
 
     def _pipe_reader(self, dest: IO[bytes]) -> None:
