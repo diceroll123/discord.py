@@ -3381,6 +3381,9 @@ class Guild(Hashable):
 
             elif location not in (MISSING, None):
                 entity_type = EntityType.external
+
+            if entity_type is not MISSING:
+                payload['entity_type'] = entity_type.value
         else:
             if not isinstance(entity_type, EntityType):
                 raise TypeError('entity_type must be of type EntityType')
