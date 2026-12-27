@@ -660,6 +660,8 @@ class VoiceConnectionState:
         self.state = ConnectionFlowState.connected
 
     def _create_socket(self) -> None:
+        if self.socket is not MISSING:
+            self.socket.close()
         self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.socket.setblocking(False)
         self._socket_reader.resume()
