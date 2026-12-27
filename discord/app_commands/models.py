@@ -481,6 +481,7 @@ class Choice(Generic[ChoiceT]):
         self.name = data['name']
         self.value = data['value']  # type: ignore # This seems to break every other pyright release
         self.name_localizations = _to_locale_dict(data.get('name_localizations') or {})
+        self._locale_name = None
         return self
 
     def __eq__(self, o: object) -> bool:
