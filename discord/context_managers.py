@@ -90,3 +90,4 @@ class Typing:
         traceback: Optional[TracebackType],
     ) -> None:
         self.task.cancel()
+        await asyncio.gather(self.task, return_exceptions=True)
