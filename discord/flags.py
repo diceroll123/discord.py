@@ -143,11 +143,12 @@ def fill_with_flags(*, inverted: bool = False) -> Callable[[Type[BF]], Type[BF]]
         }
         # fmt: on
 
-        if inverted:
-            max_bits = max(cls.VALID_FLAGS.values()).bit_length()
-            cls.DEFAULT_VALUE = -1 + (2**max_bits)
-        else:
-            cls.DEFAULT_VALUE = 0
+        if 'DEFAULT_VALUE' not in cls.__dict__:
+            if inverted:
+                max_bits = max(cls.VALID_FLAGS.values()).bit_length()
+                cls.DEFAULT_VALUE = -1 + (2**max_bits)
+            else:
+                cls.DEFAULT_VALUE = 0
 
         return cls
 
