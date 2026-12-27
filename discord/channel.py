@@ -2092,7 +2092,7 @@ class CategoryChannel(discord.abc.GuildChannel, Hashable):
         category: Optional[CategoryChannel] = None,
         reason: Optional[str] = None,
     ) -> CategoryChannel:
-        return await self._clone_impl({'nsfw': self.nsfw}, name=name, reason=reason)
+        return await self._clone_impl({'nsfw': self.nsfw}, name=name, category=category, reason=reason)
 
     @overload
     async def edit(self) -> None: ...
