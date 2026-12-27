@@ -582,7 +582,9 @@ class Poll:
             The copy of the poll.
         """
 
-        new = self.__class__(question=self.question, duration=self.duration)
+        new = self.__class__(
+            question=self.question, duration=self.duration, multiple=self.multiple, layout_type=self.layout_type
+        )
 
         # We want to return a stateless copy of the poll, so we should not
         # override new._answers as our answers may contain a state
