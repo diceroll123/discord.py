@@ -147,6 +147,7 @@ class ConversionError(CommandError):
     def __init__(self, converter: Converter[Any], original: Exception) -> None:
         self.converter: Converter[Any] = converter
         self.original: Exception = original
+        super().__init__(f'Conversion to {converter} failed: {original.__class__.__name__}: {original}')
 
 
 class UserInputError(CommandError):
